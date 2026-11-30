@@ -445,7 +445,7 @@ function runEngine(Date) {           // eslint-disable-line no-shadow
   }
   document.addEventListener('click', e => {
     if (!e.target.closest('.lang-wrap')) document.getElementById('lang-menu')?.classList.remove('show');
-    if (!e.target.closest('.tools-wrap')) document.getElementById('tools-wrap').classList.remove('open');
+    if (!e.target.closest('.tools-wrap')) document.getElementById('tools-wrap')?.classList.remove('open');
   });
 
   // ── Header hide on scroll ─────────────────────────────────────────────────────

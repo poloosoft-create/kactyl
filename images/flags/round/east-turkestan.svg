@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><mask id="rf-m"><circle cx="256" cy="256" r="256" fill="#fff"/></mask><g mask="url(#rf-m)"><svg xmlns="http://www.w3.org/2000/svg" x="0" y="0" width="512" height="512" viewBox="64 0 600 600" preserveAspectRatio="xMidYMid slice">
+  <!-- East Turkestan / Uyghur flag: sky blue + white crescent and star -->
+  <rect width="900" height="600" fill="#1B75BB"/>
+  <!-- White crescent: outer circle (295,300 r132) minus inner circle (365,300 r110), as one path (no mask: renders in every tool) -->
+  <path fill="white" d="M368.04,190.05 A132,132 0 1 0 368.04,409.95 A110,110 0 1 1 368.04,190.05 Z"/>
+  <!-- White 5-pointed star (circumradius 52, inner radius 21, center 478,300) -->
+  <polygon fill="white" points="
+    478,248
+    487.6,282.0
+    523.5,283.0
+    495.1,305.5
+    505.5,340.5
+    478,319
+    450.5,340.5
+    460.9,305.5
+    432.5,283.0
+    468.4,282.0
+  "/>
+</svg></g></svg>

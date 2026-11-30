@@ -93,6 +93,86 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../blog/blog.css">
+<style>/* kflag (tools/apply_flags.py) */
+.kflag{width:24px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;display:inline-block}.card-flag .kflag,.hero-flag .kflag,.kb-chip-flag .kflag,.kb-card-flag .kflag,.rel-kb-flag .kflag,.hp-search-result-flag .kflag,.lang-filter-btn .kflag,.lang-pill .kflag,.kb-discover-flags-inner .kflag,.lang-flag .kflag,.flt .kflag,.wa-avatar .kflag,.h-stat-num .kflag{width:1.1em;height:.825em;border-radius:.14em}.lang-menu .kflag{width:1.1em;height:.825em;border-radius:.14em;margin-right:2px}.lang-pill .kflag,.lang-filter-btn .kflag,.lang-menu .kflag{vertical-align:-.1em}
+</style>
+<style id="hdr-chrome">/* HDR-CHROME v2 — one header on every page; source: tools/apply_header_mobile.py */
+html body header .t-lbl{font-size:11px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0;line-height:1.25;text-align:start;white-space:nowrap}
+.t-lbl .lbl-d{display:none}[data-theme="dark"] .t-lbl .lbl-l{display:none}[data-theme="dark"] .t-lbl .lbl-d{display:inline}
+/* language pill flag (Aissa 2026-11-10, option "A + light"): 20x15, 4px corners, hairline edge, soft lift,
+   and a still glass light in the top-left corner, drawn on a frame the script below wraps around the flag
+   (so the light sits on the flag whatever the pill's padding or alignment) */
+html body header .lang-pill .kflag{width:20px;height:15px;border-radius:4px;object-fit:cover;vertical-align:middle;outline:1px solid rgba(15,23,42,.12);outline-offset:-1px;box-shadow:0 1px 2px rgba(15,23,42,.14)}
+[data-theme="dark"] header .lang-pill .kflag{outline-color:rgba(255,255,255,.14);box-shadow:0 1px 2px rgba(0,0,0,.45)}
+html body header .kflag-glass{position:relative;display:inline-flex;flex-shrink:0;border-radius:4px;line-height:0}
+html body header .kflag-glass::after{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.44) 0%,rgba(255,255,255,.14) 28%,rgba(255,255,255,0) 50%),linear-gradient(0deg,rgba(0,0,0,.08),rgba(0,0,0,0) 45%)}
+@media(max-width:640px){
+html body header{height:60px;padding:0 12px;gap:8px}
+html body header .logo .logo-img{height:140px}
+html body header .nav-link,html body header .t-lbl{display:none}
+html body header nav{gap:2px;flex-wrap:nowrap}
+html body header .tools-btn{padding:6px 8px}
+html body header .tools-btn[data-short]{font-size:0}
+html body header .tools-btn[data-short]::before{content:attr(data-short) " \25BE";font-size:14px}
+html body header .lang-pill{font-size:0;gap:5px;padding:5px 8px;white-space:nowrap;width:auto;min-width:0}
+html body header .lang-pill>:not(img):not(.kflag-glass){display:none}
+html body header .lang-pill[data-code]::after{content:attr(data-code) " \25BE";font-size:13px;font-weight:600;line-height:1}
+html body header .theme-wrap{min-height:44px}
+}
+/* floating glass island (v2, Aissa 2026-11-17 option C): a rounded glass bar that lifts off the page, so colour under it
+   (the homepage's blue dome) reads as intended. Glass controls, so the pill + switch are part of the same surface.
+   Dark: same. No rim/outline in either mode — Aissa 2026-11-18: "it makes it weak". */
+html body header{top:10px!important;margin:10px auto 0!important;max-width:1260px;width:calc(100% - 28px)!important;height:70px!important;border-radius:999px!important;padding:0 18px 0 22px!important;
+  background:rgba(255,255,255,.5)!important;border:0!important;box-shadow:0 12px 34px -14px rgba(14,17,32,.28)!important;
+  backdrop-filter:blur(28px) saturate(1.6)!important;-webkit-backdrop-filter:blur(28px) saturate(1.6)!important}
+html body header.hdr-hidden{transform:translateY(calc(-100% - 14px))!important}
+html body header .lang-pill{background:rgba(255,255,255,.34)!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:10px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 1px 2px rgba(15,23,42,.06)!important}
+html body header .lang-pill:hover{background:rgba(255,255,255,.55)!important}
+html body header .t-track{border-color:rgba(255,255,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(15,23,42,.08)}
+html body header .tools-btn{border-radius:999px!important;transition:background .2s ease,color .2s ease!important}
+html body header .tools-btn:hover,html body header .tools-wrap.open .tools-btn{background:rgba(0,104,255,.08)!important;color:#0068ff!important}
+html body header .nav-link{border-radius:999px!important;transition:background .2s ease,color .2s ease!important}
+html body header .nav-link:hover{background:rgba(0,104,255,.08)!important;color:#0068ff!important}
+[data-theme="dark"] body header{background:rgba(15,23,42,.62)!important;border:0!important;box-shadow:0 16px 40px -16px rgba(0,0,0,.7)!important}
+[data-theme="dark"] body header .lang-pill{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
+[data-theme="dark"] body header .lang-pill:hover{background:rgba(255,255,255,.12)!important}
+/* Tools panel (Aissa 2026-11-18, lab _kblab/tools-menu): grouped, one row per tool, right edge aligned with the floating header
+   (so it is always under the Tools button — centred, it missed the button on pages with more nav links).
+   Fixed inside the header = positioned against the header. Solid surface: a blur inside the glass header only sees the
+   header itself, so a see-through panel (even 97%) showed the hero title through it. Markup = tools/apply_nav.py build_tools_drop(). */
+html body header .tools-wrap .tools-drop{display:grid!important;position:fixed!important;top:82px!important;left:auto!important;right:0!important;width:min(900px,calc(100vw - 28px))!important;min-width:0!important;max-height:calc(100vh - 100px);overflow:auto;
+  grid-template-columns:1.85fr 1.15fr;gap:6px 22px!important;padding:18px!important;border-radius:26px!important;background:#fff!important;border:1px solid rgba(14,17,32,.06)!important;
+  box-shadow:0 30px 60px -24px rgba(14,17,32,.30),0 2px 6px rgba(14,17,32,.04),inset 0 1px 0 rgba(255,255,255,.7)!important;z-index:300!important;
+  opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s ease,transform .24s cubic-bezier(.2,.7,.2,1),visibility 0s .24s}
+html body header .tools-wrap.open .tools-drop{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .24s cubic-bezier(.2,.7,.2,1),visibility 0s}
+@media(pointer:fine){html body header .tools-wrap:hover .tools-drop{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .24s cubic-bezier(.2,.7,.2,1),visibility 0s}}
+/* hover bridge: the gap between the Tools button and the panel stays "inside" the menu (mouse only) */
+@media(pointer:fine){html body header .tools-wrap{position:relative}html body header .tools-wrap::after{content:"";position:absolute;left:-16px;right:-16px;top:100%;height:42px}}
+html body header .tm-col{display:flex;flex-direction:column;gap:2px;min-width:0}html body header .tm-col+.tm-col{padding-inline-start:22px;border-inline-start:1px solid rgba(14,17,32,.07)}
+html body header .tm-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+html body header .tm-lab{font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#9AA0AD;padding:6px 10px 10px}html body header .tm-lab.tm-gap{margin-top:12px}
+html body header .tools-drop .tools-item{display:flex!important;align-items:center;gap:12px!important;padding:9px 10px!important;border-radius:14px!important;white-space:normal!important;color:#0E1120!important;background:transparent!important;text-decoration:none!important;transition:background .18s ease!important}
+html body header .tools-drop .tools-item:hover,html body header .tools-drop .tools-item.active-tool{background:rgba(0,104,255,.06)!important}
+html body header .tools-drop .t-icon{width:38px!important;height:38px!important;flex-shrink:0;border-radius:11px;background:#fff;box-shadow:0 0 0 1px rgba(14,17,32,.06),0 2px 6px -2px rgba(14,17,32,.10);transition:transform .18s ease}
+html body header .tools-drop .t-icon svg{width:20px;height:20px}
+html body header .tools-drop .tools-item:hover .t-icon{transform:translateY(-1px)}
+html body header .tm-txt{display:flex;flex-direction:column;gap:2px;min-width:0}html body header .tm-n{font:600 14.5px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.005em}html body header .tm-txt[data-d]::after{content:attr(data-d);font:400 12.5px/1.3 Inter,system-ui,sans-serif;color:#5A6072}
+[data-theme="dark"] body header .tools-wrap .tools-drop{background:#111626!important;border-color:rgba(255,255,255,.08)!important;box-shadow:0 30px 60px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)!important}
+[data-theme="dark"] body header .tm-col+.tm-col{border-inline-start-color:rgba(255,255,255,.08)}[data-theme="dark"] body header .tm-lab{color:#6E768A}
+[data-theme="dark"] body header .tools-drop .tools-item{color:#F1F5F9!important}[data-theme="dark"] body header .tm-txt[data-d]::after{color:#A3ABBD}
+[data-theme="dark"] body header .tools-drop .tools-item:hover,[data-theme="dark"] body header .tools-drop .tools-item.active-tool{background:rgba(255,255,255,.06)!important}
+[data-theme="dark"] body header .tools-drop .t-icon{background:rgba(0,104,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+@media(max-width:640px){html body header .tools-wrap .tools-drop{top:64px!important;grid-template-columns:1fr;width:calc(100vw - 16px)!important;max-height:calc(100vh - 84px);padding:12px!important;border-radius:22px!important}
+html body header .tm-col+.tm-col{padding-inline-start:0;border-inline-start:0}html body header .tm-grid{grid-template-columns:1fr}html body header .tools-drop .t-icon{width:34px!important;height:34px!important}}
+@media(prefers-reduced-motion:reduce){html body header .tools-wrap .tools-drop{transition:none!important}}
+[data-theme="dark"] body header .tools-btn:hover,[data-theme="dark"] body header .tools-wrap.open .tools-btn{background:rgba(255,255,255,.08)!important;color:#fff!important}
+[data-theme="dark"] body header .nav-link:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}
+[data-theme="dark"] body header .t-track{border-color:rgba(255,255,255,.10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+@media(max-width:640px){
+html body header{top:8px!important;margin:8px auto 0!important;width:calc(100% - 16px)!important;height:56px!important;padding:0 8px 0 12px!important}
+html body header.hdr-hidden{transform:translateY(calc(-100% - 12px))!important}
+}
+</style>
 </head>
 <body>
 
@@ -101,35 +181,43 @@
   <a class="logo" href="/">
     <img class="logo-img" src="../../images/LOGO-Arabickeyboard-online.svg" alt="Kactyl Logo">
   </a>
-                                                                                                                                                                                        <nav>
+  <nav>
     <a href="/" class="nav-link">Home</a>
     <a href="/keyboards/" class="nav-link">Keyboards</a>
     <div class="tools-wrap">
       <button class="tools-btn">Tools &#9662;</button>
       <div class="tools-drop">
-        <a href="/symbols/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><path d="M4.5 2L5.1 3.8H7L5.7 4.8L6.2 6.6L4.5 5.5L2.8 6.6L3.3 4.8L2 3.8H3.9Z" fill="#0068ff"/><path d="M11.5 4.8C11.5 4 12.1 3.3 12.9 3.3C13.5 3.3 14 3.7 14.2 4.2C14.4 3.7 14.9 3.3 15.5 3.3C16.3 3.3 16.9 4 16.9 4.8C16.9 6.4 14.2 8.2 14.2 8.2C14.2 8.2 11.5 6.4 11.5 4.8Z" fill="#0068ff" opacity="0.82"/><path d="M2.5 13H6.5M5 11.5L6.5 13L5 14.5" stroke="#0068ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.5" cy="13" r="2.5" stroke="#0068ff" stroke-width="1.5"/></svg></span> Symbols</a>
-        <a href="/fancy-text/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><path d="M3.5 14.5L7 4h2l3.5 10.5" stroke="#0068ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10.5h6" stroke="#0068ff" stroke-width="1.7" stroke-linecap="round"/><path d="M14 2l.45 1.35L15.8 3.8l-1.35.45L14 5.6l-.45-1.35L12.2 3.8l1.35-.45z" fill="#0068ff"/></svg></span> Fancy Text Generator</a>
-        <a href="/kaomoji/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><path d="M3.5 9.5Q6 5.5 8.5 9.5" stroke="#0068ff" stroke-width="1.7" stroke-linecap="round"/><path d="M9.5 9.5Q12 5.5 14.5 9.5" stroke="#0068ff" stroke-width="1.7" stroke-linecap="round"/><path d="M4.5 12Q9 16.5 13.5 12" stroke="#0068ff" stroke-width="1.7" stroke-linecap="round"/></svg></span> Kaomoji</a>
-        <a href="/invisible-character/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="2.5" y="3.5" width="13" height="11" rx="2" stroke="#0068ff" stroke-width="1.7" stroke-dasharray="2.8 2"/><line x1="9" y1="6.5" x2="9" y2="11.5" stroke="#0068ff" stroke-width="1.7" stroke-linecap="round"/><line x1="7" y1="6.5" x2="11" y2="6.5" stroke="#0068ff" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/></svg></span> Invisible Character</a>
-        <a href="/zalgo-text/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><path d="M4.5 6.5h9L4.5 13h9" stroke="#0068ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="7.5" y1="2" x2="7.5" y2="4" stroke="#0068ff" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/><line x1="11" y1="1.5" x2="10.2" y2="3.5" stroke="#0068ff" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/><line x1="9" y1="1" x2="9" y2="3.5" stroke="#0068ff" stroke-width="1.3" stroke-linecap="round" opacity="0.35"/><line x1="8" y1="14.5" x2="8" y2="16.5" stroke="#0068ff" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/><line x1="11" y1="14.5" x2="11.8" y2="16.5" stroke="#0068ff" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/></svg></span> Zalgo Text</a>
-        <a href="/text-art/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><circle cx="6.5" cy="7.5" r="1.4" fill="#0068ff"/><circle cx="11.5" cy="7.5" r="1.4" fill="#0068ff"/><path d="M5.5 11Q9 14 12.5 11" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round" fill="none"/><line x1="3.5" y1="2.5" x2="14.5" y2="2.5" stroke="#0068ff" stroke-width="1.1" stroke-linecap="round" opacity="0.38"/><line x1="3.5" y1="15.5" x2="14.5" y2="15.5" stroke="#0068ff" stroke-width="1.1" stroke-linecap="round" opacity="0.38"/></svg></span> Text Art</a>
-        <a href="/dot-art/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><circle cx="4" cy="4.5" r="2" fill="#0068ff" opacity="0.3"/><circle cx="9" cy="4.5" r="2" fill="#0068ff"/><circle cx="14" cy="4.5" r="2" fill="#0068ff" opacity="0.5"/><circle cx="4" cy="9.5" r="2" fill="#0068ff"/><circle cx="9" cy="9.5" r="2" fill="#0068ff" opacity="0.35"/><circle cx="14" cy="9.5" r="2" fill="#0068ff"/><circle cx="4" cy="14.5" r="2" fill="#0068ff" opacity="0.5"/><circle cx="9" cy="14.5" r="2" fill="#0068ff" opacity="0.2"/><circle cx="14" cy="14.5" r="2" fill="#0068ff"/></svg></span> Dot Art</a>
-        <a href="/free-fire-name/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="2" y="6.5" width="14" height="7" rx="3.5" stroke="#0068ff" stroke-width="1.5"/><line x1="5.5" y1="10" x2="7.5" y2="10" stroke="#0068ff" stroke-width="1.4" stroke-linecap="round"/><line x1="6.5" y1="9" x2="6.5" y2="11" stroke="#0068ff" stroke-width="1.4" stroke-linecap="round"/><circle cx="11.5" cy="9.5" r="0.85" fill="#0068ff"/><circle cx="13" cy="10.5" r="0.85" fill="#0068ff"/></svg></span> FF &amp; PUBG Names</a>
-        <a href="/hijri-calendar/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="2" y="3" width="14" height="13" rx="2.5" stroke="#0068ff" stroke-width="1.6"/><line x1="6" y1="1.5" x2="6" y2="4.5" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round"/><line x1="12" y1="1.5" x2="12" y2="4.5" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="11.5" r="1.5" fill="#0068ff"/></svg></span> Hijri Calendar</a>
-        <a href="/calligraphy/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><path d="M3 13.5 Q6 8 9 10 Q12 12 15 4.5" stroke="#0068ff" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="9" cy="10" r="1.5" fill="#0068ff" opacity="0.5"/><path d="M5 15.5 Q9 14 13 15.5" stroke="#0068ff" stroke-width="1.2" stroke-linecap="round" opacity="0.45" fill="none"/></svg></span> Calligraphy</a>
-        <a href="/word-counter/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><path d="M3 14.5V8" stroke="#0068ff" stroke-width="1.8" stroke-linecap="round"/><path d="M7.5 14.5V3.5" stroke="#0068ff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 14.5V9.5" stroke="#0068ff" stroke-width="1.8" stroke-linecap="round"/><path d="M16 14.5v-3" stroke="#0068ff" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/></svg></span> Word Counter</a>
-        <a href="/morse-code/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><circle cx="3" cy="9" r="1.7" fill="#0068ff"/><rect x="7" y="7.5" width="8" height="3" rx="1.5" fill="#0068ff"/></svg></span> Morse Code</a>
-        <a href="/text-repeater/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><path d="M5 3.5h8a2 2 0 0 1 2 2v2" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round"/><path d="M13 14.5H5a2 2 0 0 1-2-2v-2" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round"/><path d="M13 9.5 15 7.5 17 9.5M5 8.5 3 10.5 1 8.5" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Text Repeater</a>
-        <a href="/typing-test/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><circle cx="9" cy="10" r="5.5" stroke="#0068ff" stroke-width="1.6"/><path d="M9 7.5V10l1.8 1.4" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.2 2.2h3.6" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round"/><path d="M9 2.2v1.6" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round"/></svg></span> Typing Test</a>
+        <div class="tm-col"><div class="tm-lab">Fancy text &amp; symbols</div>
+        <div class="tm-grid">
+          <a href="/fancy-text/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><path d="M3.5 14.5L7 4h2l3.5 10.5" stroke="#0068ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10.5h6" stroke="#0068ff" stroke-width="1.7" stroke-linecap="round"/><path d="M14 2l.45 1.35L15.8 3.8l-1.35.45L14 5.6l-.45-1.35L12.2 3.8l1.35-.45z" fill="#0068ff"/></svg></span><span class="tm-txt" data-d="Stylish fonts to copy and paste"><span class="tm-n">Fancy Text Generator</span></span></a>
+          <a href="/symbols/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><path d="M4.5 2L5.1 3.8H7L5.7 4.8L6.2 6.6L4.5 5.5L2.8 6.6L3.3 4.8L2 3.8H3.9Z" fill="#0068ff"/><path d="M11.5 4.8C11.5 4 12.1 3.3 12.9 3.3C13.5 3.3 14 3.7 14.2 4.2C14.4 3.7 14.9 3.3 15.5 3.3C16.3 3.3 16.9 4 16.9 4.8C16.9 6.4 14.2 8.2 14.2 8.2C14.2 8.2 11.5 6.4 11.5 4.8Z" fill="#0068ff" opacity="0.82"/><path d="M2.5 13H6.5M5 11.5L6.5 13L5 14.5" stroke="#0068ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.5" cy="13" r="2.5" stroke="#0068ff" stroke-width="1.5"/></svg></span><span class="tm-txt" data-d="Hearts, stars, arrows and more"><span class="tm-n">Symbols</span></span></a>
+          <a href="/kaomoji/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><path d="M3.5 9.5Q6 5.5 8.5 9.5" stroke="#0068ff" stroke-width="1.7" stroke-linecap="round"/><path d="M9.5 9.5Q12 5.5 14.5 9.5" stroke="#0068ff" stroke-width="1.7" stroke-linecap="round"/><path d="M4.5 12Q9 16.5 13.5 12" stroke="#0068ff" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="tm-txt" data-d="Japanese text faces"><span class="tm-n">Kaomoji</span></span></a>
+          <a href="/zalgo-text/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><path d="M4.5 6.5h9L4.5 13h9" stroke="#0068ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="7.5" y1="2" x2="7.5" y2="4" stroke="#0068ff" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/><line x1="11" y1="1.5" x2="10.2" y2="3.5" stroke="#0068ff" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/><line x1="9" y1="1" x2="9" y2="3.5" stroke="#0068ff" stroke-width="1.3" stroke-linecap="round" opacity="0.35"/><line x1="8" y1="14.5" x2="8" y2="16.5" stroke="#0068ff" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/><line x1="11" y1="14.5" x2="11.8" y2="16.5" stroke="#0068ff" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/></svg></span><span class="tm-txt" data-d="Glitchy, creepy text"><span class="tm-n">Zalgo Text</span></span></a>
+          <a href="/text-art/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><circle cx="6.5" cy="7.5" r="1.4" fill="#0068ff"/><circle cx="11.5" cy="7.5" r="1.4" fill="#0068ff"/><path d="M5.5 11Q9 14 12.5 11" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round" fill="none"/><line x1="3.5" y1="2.5" x2="14.5" y2="2.5" stroke="#0068ff" stroke-width="1.1" stroke-linecap="round" opacity="0.38"/><line x1="3.5" y1="15.5" x2="14.5" y2="15.5" stroke="#0068ff" stroke-width="1.1" stroke-linecap="round" opacity="0.38"/></svg></span><span class="tm-txt" data-d="Pictures made of characters"><span class="tm-n">Text Art</span></span></a>
+          <a href="/dot-art/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><circle cx="4" cy="4.5" r="2" fill="#0068ff" opacity="0.3"/><circle cx="9" cy="4.5" r="2" fill="#0068ff"/><circle cx="14" cy="4.5" r="2" fill="#0068ff" opacity="0.5"/><circle cx="4" cy="9.5" r="2" fill="#0068ff"/><circle cx="9" cy="9.5" r="2" fill="#0068ff" opacity="0.35"/><circle cx="14" cy="9.5" r="2" fill="#0068ff"/><circle cx="4" cy="14.5" r="2" fill="#0068ff" opacity="0.5"/><circle cx="9" cy="14.5" r="2" fill="#0068ff" opacity="0.2"/><circle cx="14" cy="14.5" r="2" fill="#0068ff"/></svg></span><span class="tm-txt" data-d="Braille dot pictures"><span class="tm-n">Dot Art</span></span></a>
+          <a href="/invisible-character/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="2.5" y="3.5" width="13" height="11" rx="2" stroke="#0068ff" stroke-width="1.7" stroke-dasharray="2.8 2"/><line x1="9" y1="6.5" x2="9" y2="11.5" stroke="#0068ff" stroke-width="1.7" stroke-linecap="round"/><line x1="7" y1="6.5" x2="11" y2="6.5" stroke="#0068ff" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/></svg></span><span class="tm-txt" data-d="Blank text you can copy"><span class="tm-n">Invisible Character</span></span></a>
+          <a href="/free-fire-name/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="2" y="6.5" width="14" height="7" rx="3.5" stroke="#0068ff" stroke-width="1.5"/><line x1="5.5" y1="10" x2="7.5" y2="10" stroke="#0068ff" stroke-width="1.4" stroke-linecap="round"/><line x1="6.5" y1="9" x2="6.5" y2="11" stroke="#0068ff" stroke-width="1.4" stroke-linecap="round"/><circle cx="11.5" cy="9.5" r="0.85" fill="#0068ff"/><circle cx="13" cy="10.5" r="0.85" fill="#0068ff"/></svg></span><span class="tm-txt" data-d="Stylish gaming nicknames"><span class="tm-n">FF &amp; PUBG Names</span></span></a>
+        </div>
+        <div class="tm-lab tm-gap">Calendars</div>
+          <a href="/hijri-calendar/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="2" y="3" width="14" height="13" rx="2.5" stroke="#0068ff" stroke-width="1.6"/><line x1="6" y1="1.5" x2="6" y2="4.5" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round"/><line x1="12" y1="1.5" x2="12" y2="4.5" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="11.5" r="1.5" fill="#0068ff"/></svg></span><span class="tm-txt" data-d="Islamic dates and converter"><span class="tm-n">Hijri Calendar</span></span></a>
+        </div>
+        <div class="tm-col">
+        <div class="tm-lab">Writing</div>
+          <a href="/calligraphy/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><path d="M3 13.5 Q6 8 9 10 Q12 12 15 4.5" stroke="#0068ff" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="9" cy="10" r="1.5" fill="#0068ff" opacity="0.5"/><path d="M5 15.5 Q9 14 13 15.5" stroke="#0068ff" stroke-width="1.2" stroke-linecap="round" opacity="0.45" fill="none"/></svg></span><span class="tm-txt" data-d="Your words in calligraphy"><span class="tm-n">Calligraphy</span></span></a>
+          <a href="/word-counter/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><path d="M3 14.5V8" stroke="#0068ff" stroke-width="1.8" stroke-linecap="round"/><path d="M7.5 14.5V3.5" stroke="#0068ff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 14.5V9.5" stroke="#0068ff" stroke-width="1.8" stroke-linecap="round"/><path d="M16 14.5v-3" stroke="#0068ff" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/></svg></span><span class="tm-txt" data-d="Words, characters, reading time"><span class="tm-n">Word Counter</span></span></a>
+          <a href="/text-repeater/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><path d="M5 3.5h8a2 2 0 0 1 2 2v2" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round"/><path d="M13 14.5H5a2 2 0 0 1-2-2v-2" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round"/><path d="M13 9.5 15 7.5 17 9.5M5 8.5 3 10.5 1 8.5" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tm-txt" data-d="Repeat any text many times"><span class="tm-n">Text Repeater</span></span></a>
+          <a href="/morse-code/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><circle cx="3" cy="9" r="1.7" fill="#0068ff"/><rect x="7" y="7.5" width="8" height="3" rx="1.5" fill="#0068ff"/></svg></span><span class="tm-txt" data-d="Translate text to Morse"><span class="tm-n">Morse Code</span></span></a>
+          <a href="/typing-test/" class="tools-item"><span class="t-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block"><circle cx="9" cy="10" r="5.5" stroke="#0068ff" stroke-width="1.6"/><path d="M9 7.5V10l1.8 1.4" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.2 2.2h3.6" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round"/><path d="M9 2.2v1.6" stroke="#0068ff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="tm-txt" data-d="Measure your typing speed"><span class="tm-n">Typing Test</span></span></a>
+        </div>
       </div>
     </div>
     <div class="theme-wrap" onclick="toggleTheme()">
       <div class="t-track" id="tt">
         <div class="t-thumb" id="th">
-          <img id="theme-icon" src="../../images/Icon-white mode-Clavierarabe-enligne.svg" alt="Toggle theme" width="13" height="13">
+          <img id="theme-icon" src="../../images/kactyl-icon-light-mode.svg" alt="Toggle theme" width="13" height="13">
         </div>
       </div>
-      <div class="t-lbl" id="tlbl">White<br>Mode</div>
+      <div class="t-lbl" id="tlbl">Light<br>Mode</div>
     </div>
   </nav>
 </header>
@@ -149,7 +237,7 @@
 
     <!-- Hero -->
     <div class="article-hero" style="--hero-from:#ff4500; --hero-to:#ff4500dd;">
-      <div class="hero-flag">🇮🇳</div>
+      <div class="hero-flag"><img class="kflag" src="/flags/in-lg.webp" width="24" height="18" alt=""></div>
       <div class="hero-text">
         <div class="hero-kicker">Marathi · WhatsApp Guide</div>
         <h1>How to Type Marathi on WhatsApp in 2026</h1>
@@ -299,7 +387,7 @@
       <h2>More Marathi Guides</h2>
       <div class="related-grid">
         <a href="../../blog/how-to-type-marathi-online/" class="blog-card">
-          <div class="card-flag">🇮🇳</div>
+          <div class="card-flag"><img class="kflag" src="/flags/in.webp" width="24" height="18" alt="" loading="lazy"></div>
           <div class="card-title">How to Type Marathi Online in 2026: Complete Guide</div>
           <div class="card-meta">
             <span class="card-lang-tag">Marathi</span>
@@ -307,7 +395,7 @@
           </div>
         </a>
         <a href="../../blog/marathi-keyboard-iphone-android/" class="blog-card">
-          <div class="card-flag">🇮🇳</div>
+          <div class="card-flag"><img class="kflag" src="/flags/in.webp" width="24" height="18" alt="" loading="lazy"></div>
           <div class="card-title">Marathi Keyboard for iPhone & Android (Free, No App)</div>
           <div class="card-meta">
             <span class="card-lang-tag">Marathi</span>
@@ -315,7 +403,7 @@
           </div>
         </a>
         <a href="../../blog/marathi-keyboard-no-download/" class="blog-card">
-          <div class="card-flag">🇮🇳</div>
+          <div class="card-flag"><img class="kflag" src="/flags/in.webp" width="24" height="18" alt="" loading="lazy"></div>
           <div class="card-title">Free Marathi Keyboard — No Download, No Installation</div>
           <div class="card-meta">
             <span class="card-lang-tag">Marathi</span>
@@ -345,18 +433,18 @@
         <span class="ft-badge b">⚡ No Install</span>
       </div>
       <div class="ft-social">
-        <span class="ft-soc-link" aria-label="X / Twitter">
+        <a href="https://x.com/kactyl_tools" class="ft-soc-link" aria-label="X / Twitter" target="_blank" rel="noopener">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.259 5.63L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>
-        </span>
-        <span class="ft-soc-link" aria-label="Instagram">
+        </a>
+        <a href="https://www.instagram.com/kactyl_tools/" class="ft-soc-link" aria-label="Instagram" target="_blank" rel="noopener">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </span>
-        <span class="ft-soc-link" aria-label="YouTube">
+        </a>
+        <a href="https://www.youtube.com/@Kactyl_tools" class="ft-soc-link" aria-label="YouTube" target="_blank" rel="noopener">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </span>
-        <span class="ft-soc-link" aria-label="TikTok">
+        </a>
+        <a href="https://www.tiktok.com/@kactyl" class="ft-soc-link" aria-label="TikTok" target="_blank" rel="noopener">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-        </span>
+        </a>
       </div></div>
     <div class="ft-col">
       <h4>Keyboards</h4>
@@ -374,7 +462,7 @@
         <a href="/urdu/">Urdu</a>
         <a href="/japanese/">Japanese</a>
       </div>
-      <a class="ft-view-all" href="/keyboards/">All 52 keyboards →</a>
+      <a class="ft-view-all" href="/keyboards/">All 67 keyboards →</a>
     </div>
         <div class="ft-col">
       <h4>Tools</h4>
@@ -426,7 +514,7 @@ function toggleTheme() {
     lbl.innerHTML = 'Dark<br>Mode';
   } else {
     tt.classList.remove('on'); th.classList.remove('on');
-    lbl.innerHTML = 'White<br>Mode';
+    lbl.innerHTML = 'Light<br>Mode';
   }
   localStorage.setItem('theme', document.body.dataset.theme);
 }
@@ -466,5 +554,27 @@ document.querySelectorAll('.faq-q').forEach(btn => {
 })();
 </script>
 <script>(function(){var p=window.location.pathname.replace(/\/$/,'');document.querySelectorAll('.tools-item').forEach(function(a){var h=(a.getAttribute('href')||'').replace(/\/$/,'');if(h&&p===h)a.classList.add('active-tool');});})();</script>
+<script id="hdr-chrome-js">/* HDR-CHROME v2 — phone language pill shows a code (EN, FR…); flag gets its glass frame.
+   Arabic + Hindi names as \u escapes: the page's code must never carry another language's script (LANGUAGE PURITY, 2026-11-14) */
+(function(){var M={'English':'EN','Français':'FR','French':'FR','Deutsch':'DE','German':'DE','Español':'ES','Italiano':'IT','Nederlands':'NL','\u0627\u0644\u0639\u0631\u0628\u064a\u0629':'AR','\u0939\u093f\u0902\u0926\u0940':'HI'};
+function g(p){var i=p.querySelector('img.kflag');if(i&&!i.parentNode.classList.contains('kflag-glass')){var w=document.createElement('span');w.className='kflag-glass';i.parentNode.insertBefore(w,i);w.appendChild(i)}}
+/* code = the language of the menu option the pill is showing, read from its setLang(code) argument - never guessed from the
+   name: names only covered 8 languages, so on a phone /persian/ in Persian still said "EN" (fixed 2026-11-22).
+   The name table M stays as the fallback for the translated pages, whose menu is links, not setLang. */
+function o(t){var best='',c='';document.querySelectorAll('#lang-menu [onclick*="setLang("]').forEach(function(x){
+var m=/setLang\(\s*'([A-Za-z-]+)'/.exec(x.getAttribute('onclick')||''),n=(x.textContent||'').replace(/^[^\p{L}]+/u,'').trim();
+if(m&&n&&t.indexOf(n)>-1&&n.length>best.length){best=n;c=m[1].split('-')[0].toUpperCase()}});return c}
+function s(p){g(p);var t=p.textContent,c=o(t);if(!c){for(var k in M){if(t.indexOf(k)>-1){c=M[k];break}}}
+if(!c){var m=/[A-Za-z]{2}/.exec(t);c=m?m[0].toUpperCase():''}if(c&&p.getAttribute('data-code')!==c)p.setAttribute('data-code',c)}
+document.querySelectorAll('header .lang-pill').forEach(function(p){s(p);new MutationObserver(function(){s(p)}).observe(p,{childList:true,subtree:true,characterData:true})})})();
+/* Tools menu: ONE open/close behaviour on every page (2026-11-18). Older pages carry their own scripts that put .open on
+   different elements; this runs first (capture) and stops the button click there, so a tap opens it exactly once. */
+(function(){function W(){return document.querySelector('header .tools-wrap')}
+function set(o){var w=W();if(!w)return;w.classList.toggle('open',o);var b=w.querySelector('.tools-btn');if(b)b.setAttribute('aria-expanded',o?'true':'false')}
+document.addEventListener('click',function(e){var w=W();if(!w)return;var b=e.target.closest&&e.target.closest('header .tools-btn');
+if(b){e.preventDefault();e.stopPropagation();set(!w.classList.contains('open'));return}
+if(!w.contains(e.target))set(false)},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();
+</script>
 </body>
 </html>
