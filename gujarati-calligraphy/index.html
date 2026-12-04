@@ -1083,6 +1083,7 @@ html body .selected-style-info{white-space:nowrap;overflow:hidden;text-overflow:
 html:root body .fqc{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
 html:root body .fqc.fqc-kb{padding:56px 16px 64px}
 html:root body .fqc.fqc-tool{padding:0;margin-top:56px}
+html:root body .fqc .fqc-grid{overflow-wrap:break-word}html:root body .fqc .fqc-grid>*{min-width:0}
 html:root body .fqc .fqc-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;max-width:960px;margin:0 auto;background:var(--fq-card);color:var(--fq-tx);border-radius:32px;padding:52px 44px;box-shadow:0 1px 0 var(--fq-line),0 24px 60px -40px rgba(14,17,32,.18);position:relative;z-index:1}
 :root[data-theme="dark"] body .fqc .fqc-grid,:root[data-theme="dark"] body .fqc.fqc-blog{box-shadow:0 0 0 1px var(--fq-line)}
 html:root body .fqc .fqc-hd{position:sticky;top:110px;align-self:start;display:block;max-width:none;margin:0;text-align:start}
@@ -1121,7 +1122,7 @@ html:root body .fqc details::details-content{block-size:0;overflow:hidden;transi
 html:root body .fqc details[open]::details-content{block-size:auto}
 html:root body .fqc.fqc-blog{max-width:none;margin:48px 0;background:var(--fq-card)!important;color:var(--fq-tx);border-radius:28px;padding:40px 32px;box-shadow:0 1px 0 var(--fq-line),0 24px 60px -40px rgba(14,17,32,.18)!important}
 html:root body .fqc.fqc-blog>h2{font-size:clamp(30px,3.6vw,40px)!important;margin:0 0 24px!important}
-@media (max-width:820px){html:root body .fqc .fqc-grid{grid-template-columns:1fr;gap:28px;padding:36px 20px;border-radius:26px}html:root body .fqc .fqc-hd{position:static}
+@media (max-width:820px){html:root body .fqc .fqc-grid{grid-template-columns:minmax(0,1fr);gap:28px;padding:36px 20px;border-radius:26px}html:root body .fqc .fqc-hd{position:static}
   html:root body .fqc .faq-q,html:root body .fqc summary,html:root body .fqc .faq-q-km{font-size:16px!important;padding:18px 0!important}html:root body .fqc .faq-a,html:root body .fqc .faq-ans,html:root body .fqc .faq-ans-km,html:root body .fqc .gfaq-ans{padding-inline:0 8px!important}
   html:root body .fqc .faq-hd-right,html:root body .fqc .fqc-hd img[class*="mascot"]:not(.faq-mascot-2){margin:18px 40px 0 auto}html:root body .fqc .faq-mascot-2,html:root body .fqc .fqc-hd img[class*="mascot"]{width:140px}
   html:root body .fqc.fqc-blog{padding:30px 20px;border-radius:24px}}
@@ -1370,6 +1371,7 @@ html body header.hdr-hidden{transform:translateY(calc(-100% - 12px))!important}
       </button>
       <div class="dl-menu" id="dl-menu" role="menu" hidden>
         <button class="dl-item" role="menuitem" onclick="dlPick('png')"><span class="dl-ico"><svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="6.8" cy="8" r="1.5" fill="currentColor"/><path d="M3.5 15l4-4 3 3 2.5-2.5L17 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dl-lbl"><b>PNG</b><small>Image — phone &amp; social</small></span></button>
+        <button class="dl-item" role="menuitem" onclick="dlPick('print')"><span class="dl-ico"><svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="6.8" cy="8" r="1.5" fill="currentColor"/><path d="M3.5 15l4-4 3 3 2.5-2.5L17 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dl-lbl"><b>PNG · Print</b><small>Up to 4× — posters &amp; framing</small></span></button>
         <button class="dl-item" role="menuitem" onclick="dlPick('svg')"><span class="dl-ico"><svg viewBox="0 0 20 20" fill="none"><path d="M12.8 3.4l3.8 3.8-8.2 8.2-4.2.9.9-4.2 7.7-8.7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.4 4.8l3.8 3.8" stroke="currentColor" stroke-width="1.5"/><circle cx="5.6" cy="14.4" r="1.05" fill="currentColor"/></svg></span><span class="dl-lbl"><b>SVG</b><small>Vector — for design apps</small></span></button>
         <button class="dl-item" role="menuitem" onclick="dlPick('pdf')"><span class="dl-ico"><svg viewBox="0 0 20 20" fill="none"><path d="M5 2.5h6l4 4V16.5a1.2 1.2 0 01-1.2 1.2H5A1.2 1.2 0 013.8 16.5V3.7A1.2 1.2 0 015 2.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11 2.6V6.6h4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.8 11h6.4M6.8 13.8h4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="dl-lbl"><b>PDF</b><small>Print-ready</small></span></button>
       </div>
@@ -1756,7 +1758,7 @@ html body header.hdr-hidden{transform:translateY(calc(-100% - 12px))!important}
         <a href="/urdu/">Urdu</a>
         <a href="/japanese/">Japanese</a>
       </div>
-      <a class="ft-view-all" href="/keyboards/">All 67 keyboards →</a>
+      <a class="ft-view-all" href="/keyboards/">All 77 keyboards →</a>
     </div>
     <div class="ft-col">
       <h4>Tools</h4>
@@ -3015,16 +3017,39 @@ function setSize(sz, el) {
   el.classList.add('active');
 }
 
-// Download PNG via canvas
-function downloadPNG(mode) {
-  mode = mode || 'download';
+// ── Pro files (2026-12-03): every PNG at 2x (Print: up to 4x), a 300-dpi tag so it prints at its real size, names that
+// say what they are. iPhone Safari draws nothing on a canvas over ~16.7 MP, so a size is capped there, never a blank file.
+const CANVAS_MAX = 16.7e6;
+function pngScale(W, H, print){ const want = print ? 4 : 2, fit = Math.sqrt(CANVAS_MAX / (W * H)); return Math.max(1, Math.min(want, Math.floor(fit * 10) / 10)); }
+const _crcT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+// a pHYs chunk right after IHDR: 300 dpi = 11811 px per metre (print apps then open it at its true size)
+async function pngDpi(blob, dpi){
+  const b = new Uint8Array(await blob.arrayBuffer()), ppm = Math.round(dpi / .0254), ch = new Uint8Array(21), dv = new DataView(ch.buffer);
+  dv.setUint32(0, 9); ch.set([112, 72, 89, 115], 4); dv.setUint32(8, ppm); dv.setUint32(12, ppm); ch[16] = 1;
+  let c = 0xFFFFFFFF; for (let i = 4; i < 17; i++) c = _crcT[(c ^ ch[i]) & 255] ^ (c >>> 8); dv.setUint32(17, (c ^ 0xFFFFFFFF) >>> 0);
+  const at = 8 + 25;                                             // signature + IHDR (13 bytes + length, type, crc)
+  return new Blob([b.slice(0, at), ch, b.slice(at)], {type: 'image/png'});
+}
+// "<text>-<font>-kactyl": the words, the font they are set in, the maker
+function dlBase(name, extra){ const st = STYLES[currentStyle] || {}, ar = document.documentElement.lang === 'ar';   // the page's own language
+  const f = ((ar ? st.nameAr : st.nameEn) || 'calligraphy').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '-')   /* \p{M}: keep shadda/vowel signs */.replace(/^-|-$/g, '');
+  return `${name}-${f}${extra ? '-' + extra : ''}-kactyl`; }
+let _dlPrint = false;
+// Download PNG via canvas — at 2x (Print: up to 4x): one logical artboard W×H, drawn S times sharper
+function downloadPNG(mode, print) {
+  mode = mode || 'download'; _dlPrint = !!print;
   const text       = document.getElementById('stage-text').textContent;
   const fontFamily = STYLES[currentStyle].font;
   const { W, H } = formatDims[currentFormat] || formatDims.horizontal;
-  const canvas = document.createElement('canvas');
-  canvas.width  = W;
-  canvas.height = H;
-  const ctx = canvas.getContext('2d');
+  const S = pngScale(W, H, print), canvas = document.createElement('canvas');
+  canvas.width  = Math.round(W * S);
+  canvas.height = Math.round(H * S);
+  // the language's own letterforms (Marathi श/ल, Malayalam conjuncts): Firefox applies them only to a canvas IN the page
+  // with a lang — so lang + attach first, then the context; removed after drawing. position:fixed never widens an RTL page.
+  canvas.lang = TEXT_LANG;
+  canvas.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d'); ctx.setTransform(S, 0, 0, S, 0, 0); if ('lang' in ctx) ctx.lang = TEXT_LANG;
 
   const isTransparent = currentTheme === 'transparent';
 
@@ -3201,11 +3226,11 @@ function downloadPNG(mode) {
   const svgOn = art => new Promise(res => {
     if (!art) return res();
     const im = new Image(); im.onload = () => { ctx.drawImage(im, 0, 0, W, H); res(); }; im.onerror = res;
-    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${art}</svg>`);
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(W*S)}" height="${Math.round(H*S)}" viewBox="0 0 ${W} ${H}">${art}</svg>`);
   });
   dtFonts().then(async () => {
     const L = dtLayout(ctx, W, H);
-    await dtOutlines(L).catch(e => console.error(e));
+    await dtOutlines(L, true).catch(e => console.error(e));   // the file always carries the exact outlines
     drawDesignText(ctx, W, H, L);
     const ring = L.items.find(it => it.ring);
     if (ring && _roundText()) await svgOn(await roundArt(W, H, 'p', ring.box));
@@ -3215,15 +3240,16 @@ function downloadPNG(mode) {
       ctx.fillText('kactyl.com', W/2, markY(H)); ctx.globalAlpha = 1;
     }
     drawOrnamentalFrame(ctx, W, H);
-    canvas.toBlob(blob => outputBlob(blob, mode, text), 'image/png');
-  }).catch(e => { console.error(e); showToast(DESIGN_UI.dlFail); });
+    canvas.toBlob(blob => { canvas.remove(); outputBlob(blob, mode, text); }, 'image/png');
+  }).catch(e => { canvas.remove(); console.error(e); showToast(DESIGN_UI.dlFail); });
 }
 
 // Route the rendered PNG to download / clipboard / native share
 async function outputBlob(blob, mode, text){
-  const name = (text||'').substring(0,20).replace(/\s+/g,'-') || 'calligraphy';
+  const name = dlBase((text||'').substring(0,20).replace(/\s+/g,'-') || 'calligraphy', _dlPrint ? 'print' : '');
+  try { blob = await pngDpi(blob, 300); } catch(e) {}
   if (mode === 'share') {
-    const file = new File([blob], `gujarati-calligraphy-${name}.png`, { type:'image/png' });
+    const file = new File([blob], `${name}.png`, { type:'image/png' });
     if (navigator.canShare && navigator.canShare({ files:[file] })) {
       try { await navigator.share({ files:[file], title:(document.querySelector('meta[property="og:title"]')||{}).content||document.title, text:(document.querySelector('link[rel=canonical]')||{}).href||location.href }); } catch(e) {}
       return;
@@ -3235,7 +3261,7 @@ async function outputBlob(blob, mode, text){
 function triggerDownload(blob, name){
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url; a.download = `gujarati-calligraphy-${name}.png`; a.click();
+  a.href = url; a.download = `${name}.png`; a.click();
   URL.revokeObjectURL(url);
 }
 function shareImage(){ downloadPNG('share'); }
@@ -3307,18 +3333,68 @@ function _ensurePDF(){
   })();
   return _pdfP;
 }
-async function _getFont(id){
-  if(_fontCache[id]) return _fontCache[id];
-  const buf=await (await fetch(FONT_DIR+((STYLES.find(s=>s.id===id)||{}).flat||id)+'.ttf')).arrayBuffer();   // a colour font is outlined from its flat twin
-  const ot=opentype.parse(buf.slice(0));
-  return (_fontCache[id]={buf,ot});
+async function _getFont(id, colour){
+  // the file of the weight the screen draws: <id>-700.ttf (tools/calligraphy_export_fonts.py), the 400 is <id>.ttf;
+  // a colour font is outlined from its flat twin — or, for its colour drawing (colour=true), shaped as itself
+  const st=STYLES.find(s=>s.id===id)||{}, wt=colour?400:dtFace(dtFamily(st)).wt, base=FONT_DIR+(colour?id:(st.flat||id)), key=id+'@'+wt+(colour?'c':'');
+  if(_fontCache[key]) return _fontCache[key];
+  let r=wt!==400?await fetch(base+'-'+wt+'.ttf').catch(()=>null):null;
+  if(!r||!r.ok||!/font|octet/.test(r.headers.get('content-type')||'')) r=await fetch(base+'.ttf');
+  const buf=await r.arrayBuffer(), ot=opentype.parse(buf.slice(0));
+  return (_fontCache[key]={buf,ot,wt});
 }
 
+// a face the page draws with size-adjust (@font-face) is that much bigger on screen: the outlines follow
+// (Tamil Ila Sundaram 145%: the SVG/PDF were 1/1.45 of the screen until 2026-12-03)
+const _adjCache={};
+function _sizeAdj(styleId){
+  const st=STYLES.find(s=>s.id===styleId)||STYLES[currentStyle], fam=st.font.replace(/'/g,'').split(',')[0].trim();
+  if(fam in _adjCache) return _adjCache[fam];
+  let a=1;
+  for(const sh of document.styleSheets){ let rs; try{ rs=sh.cssRules; }catch(e){ continue; }   // a cross-origin sheet (Google) has none
+    for(const r of rs) if(r.type===CSSRule.FONT_FACE_RULE && r.style.getPropertyValue('font-family').replace(/["']/g,'').trim()===fam){
+      const v=r.style.getPropertyValue('size-adjust'); if(v) a=parseFloat(v)/100; } }
+  return (_adjCache[fam]=a);
+}
+
+// ── Colour Ink fonts in the SVG/PDF: the font's OWN colour drawing (COLRv1 layers + gradients) as vector, in the palette
+// chosen (tools/calligraphy_colour_glyphs.py converts it once into <id>.colr.json). The PNG draws that same colour font,
+// so every download is the screen; until 2026-12-03 the SVG/PDF were a one-colour "flat twin" with no gradient.
+const _colrCache={};
+async function _colr(id){
+  if(id in _colrCache) return _colrCache[id];
+  const r=await fetch(FONT_DIR+id+'.colr.json').catch(()=>null);
+  return (_colrCache[id]=r&&r.ok&&/json/.test(r.headers.get('content-type')||'')?await r.json():null);
+}
+// one straight line in a colour font → {mk, defs} (null = not a colour font / no colour data: the outline path is used)
+async function _colourLine(it, l, W, pool){
+  const st=STYLES.find(s=>s.id===it.id); if(!st||st.group!=='ink') return null;
+  const data=await _colr(it.id); if(!data) return null;
+  const tag=it.id.replace(/\W/g,''), P=pool[tag]||(pool[tag]={data, g:new Set(), o:new Set(), defs:[]});
+  const pal=((window.inkPalette&&window.inkPalette(it.id))||data.palette).map(h=>({c:h.slice(0,7), a:h.length>7?parseInt(h.slice(7,9),16)/255:1}));
+  const sh=await _shapeCmds(l.t, it.id, true), k=it.fs/sh.base, {ot}=await _getFont(it.id, true);
+  const ink=customTextColor||THEME_TX[currentTheme]||'#FCD34D';
+  let mk='';
+  for(const g of sh.glyphs){
+    const fr=data.glyphs[g.g];
+    if(!fr){ const p=ot.glyphs.get(g.g).getPath(g.x, g.y, sh.base*sh.adj); if(p.commands.length) mk+=`<path d="${p.toPathData(2)}" fill="${ink}"/>`; continue; }
+    // the glyph's drawing INLINE (paths + fills): the PDF library draws no <use>; its gradients once, in the shared <defs>
+    const body=fr.replace(/\$P(\d+)\$/g,(m,i)=>(pal[i]||pal[0]).c)
+      .replace(/\$A(\d+):([\d.]+)\$/g,(m,i,a)=>+((pal[i]||pal[0]).a*a).toFixed(3))
+      .replace(/<use href="#\$D(\d+)\$"/g,(m,d)=>`<path d="${data.paths[d]}"`)
+      .replace(/(id="|url\(#)cg(\d+)_/g,`$1k${tag}c$2_`);
+    const dm=body.match(/^<defs>([\s\S]*?)<\/defs>/);
+    if(dm&&!P.g.has(g.g)){ P.g.add(g.g); P.defs.push(dm[1]); }
+    mk+=`<g transform="translate(${g.x.toFixed(2)},${g.y.toFixed(2)}) scale(${sh.scale.toFixed(5)},${(-sh.scale).toFixed(5)})">${dm?body.slice(dm[0].length):body}</g>`;
+  }
+  return `<g transform="translate(${(W/2-sh.adv*k/2).toFixed(2)},${l.y.toFixed(2)}) scale(${k.toFixed(5)})" color="${ink}">${mk}</g>`;
+}
+const _colourDefs=pool=>Object.values(pool).map(P=>P.defs.join('')).join('');
 // Shape `text` with the current font and return the outline commands + geometry.
-async function _shapeCmds(text, styleId){
+async function _shapeCmds(text, styleId, colour){
   const hb=await _ensureHB();
   const id=styleId||STYLES[currentStyle].id;
-  const {buf,ot}=await _getFont(id);
+  const {buf,ot}=await _getFont(id, colour);   // colour: the Ink font itself (its glyph ids), not its flat twin
   const blob=hb.createBlob(buf.slice(0));
   const face=hb.createFace(blob,0);
   const font=hb.createFont(face);
@@ -3332,17 +3408,17 @@ async function _shapeCmds(text, styleId){
   buffer.setLanguage(TEXT_LANG);   // same letterforms as the preview (Marathi sha/la, Persian digits)
   hb.shape(font,buffer);
   const shaped=buffer.json(font);
-  const base=200, scale=base/ot.unitsPerEm;
-  const full=new opentype.Path();
+  const base=200, adj=_sizeAdj(id), scale=base*adj/ot.unitsPerEm;
+  const full=new opentype.Path(), glyphs=[];
   let penX=0;
   for(const g of shaped){
     const gl=ot.glyphs.get(g.g);
-    const p=gl.getPath(penX+g.dx*scale, -g.dy*scale, base);
-    full.extend(p.commands);
+    const p=gl.getPath(penX+g.dx*scale, -g.dy*scale, base*adj);
+    full.extend(p.commands); glyphs.push({g:g.g, x:penX+g.dx*scale, y:-g.dy*scale});
     penX+=g.ax*scale;
   }
   buffer.destroy(); font.destroy(); face.destroy(); blob.destroy();
-  return { full, cmds:full.commands, bb:full.getBoundingBox(), base, adv:penX };
+  return { full, cmds:full.commands, bb:full.getBoundingBox(), base, adv:penX, glyphs, scale, adj };
 }
 // Shape `text` with the current font and return outlined path data + geometry.
 async function _shapeToPath(text){
@@ -3475,10 +3551,12 @@ async function roundArt(W,H,idp,box){
   const a=customTextColor||defTextColors[currentTheme]||'#FCD34D', id=(idp||'r')+'grad';
   const defs=textGradMode?`<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${textColorB()}"/></linearGradient></defs>`:'';
   const fill=textGradMode?`url(#${id})`:a, orn=frameCol('#D97706');
+  // a one-weight font drawn bold: the same 1/32-em stroke as the straight texts (geometry is in font units, 1 em = 200)
+  const rb=dtFace(dtFamily(STYLES[currentStyle])).bold?` stroke="${fill}" stroke-width="${(200*BOLD_K).toFixed(2)}" stroke-linejoin="round"`:'';
   return defs+`<g transform="translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${sc.toFixed(5)})">`
     +(g.fill?`<path d="${g.fill}" fill="${orn}" opacity=".9"/>`:'')
     +(g.stroke?`<path d="${g.stroke}" fill="none" stroke="${orn}" stroke-width="${g.sw.toFixed(2)}"/>`:'')
-    +`<path d="${g.text}" fill="${fill}"/>`+(g.centre?`<path d="${g.centre}" fill="${fill}"/>`:'')+`</g>`;
+    +`<path d="${g.text}" fill="${fill}"${rb}/>`+(g.centre?`<path d="${g.centre}" fill="${fill}"${rb}/>`:'')+`</g>`;
 }
 /* ===== Design texts — ONE layout for the preview, PNG, SVG and PDF =====
    The preview used to size text by the WINDOW (6vw) while the PNG used a fixed px table and the SVG
@@ -3494,11 +3572,36 @@ const DT_GLOW = {gold:['rgba(252,211,77,.4)',.5], navy:['rgba(255,255,255,.2)',.
 const dtDir = () => getComputedStyle(document.getElementById('stage-text')).direction || 'rtl';
 const dtFamily = st => (st.group === 'ink' && window.INKFAM && INKFAM[st.id]) || st.font.replace(/'/g,'').split(',')[0].trim();   // a recoloured Ink copy when one is active
 const dtWt = fam => (STYLES.find(s => dtFamily(s) === fam) || {}).wt || 700;   // Kufi/Blaka Ink ship one weight: no synthetic bold
+// the face the screen REALLY draws: the wanted weight when this browser has it (an @font-face for that weight), else
+// the nearest real weight + our own emboldening — never the browser's fake bold, which Chrome, Safari and the vector
+// downloads each drew differently (SVG/PDF were 15-37% thinner; Aissa 2026-12-03: the download = the screen)
+const BOLD_K = 1/32;                                           // a stroke of 1/32 em round the letters (Chrome's own fake-bold amount)
+const _faceWts = fam => { const r = []; document.fonts.forEach(f => { if (f.family.replace(/["']/g, '') !== fam) return;
+  const p = String(f.weight).split(/\s+/).map(x => x === 'normal' ? 400 : x === 'bold' ? 700 : +x); r.push([p[0], p[p.length - 1]]); }); return r; };
+function dtFace(fam){
+  const want = dtWt(fam), r = _faceWts(fam);
+  if (!r.length || r.some(([a, b]) => want >= a && want <= b)) return {wt: want, bold: false};
+  // the CSS font-matching rule, exactly as the browser picks (asked 700 of 400/600/800 → 800; asked 700 of 400/600 → 600)
+  const ws = [...new Set(r.flatMap(([a, b]) => a === b ? [a] : [a, b]))].sort((x, y) => x - y);
+  const up = ws.filter(w => w > want), down = ws.filter(w => w < want).reverse();
+  const mid = want >= 400 && want <= 500 ? ws.filter(w => w > want && w <= 500) : [];
+  const order = want > 500 ? [...up, ...down] : want < 400 ? [...down, ...up] : [...mid, ...down, ...up.filter(w => w > 500)];
+  const wt = order[0];
+  return {wt, bold: want >= 600 && wt <= 500};      // the browser would fake a bold here: we draw our own, the same everywhere
+}
 function dtTexts(){
   const out = [], round = roundLayout !== 'straight';
   out.push({text: (document.getElementById('stage-text').textContent || '').trim(), st: STYLES[currentStyle], k: SIZE_K[currentSize] || 1, main: true});
   DT.extra.forEach((e, i) => { const t = e.text.trim(); if (t) out.push({text: t, st: STYLES[e.style], k: SIZE_K[e.size] || .72, idx: i + 1}); });
   return round ? out : out;
+}
+// the canvas a layout is MEASURED on: in the page, with the page's lang, like the canvases it is drawn on. Firefox measures
+// a detached canvas with other letterforms — the SVG/PDF baseline sat 38 px off the screen on Marathi/Malayalam (2026-12-03)
+let _measCv = null;
+function dtMeasureCtx(){
+  if (!_measCv || !_measCv.isConnected){ _measCv = document.createElement('canvas'); _measCv.width = _measCv.height = 8; _measCv.lang = TEXT_LANG;
+    _measCv.setAttribute('aria-hidden', 'true'); _measCv.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none'; document.body.appendChild(_measCv); }
+  const x = _measCv.getContext('2d'); if ('lang' in x) x.lang = TEXT_LANG; return x;
 }
 function dtLayout(ctx, W, H, noRing){
   const base = (DT_BASE[currentFormat] || .1) * W, round = roundLayout !== 'straight' && !noRing, dir = dtDir();
@@ -3508,13 +3611,13 @@ function dtLayout(ctx, W, H, noRing){
     let fs = base * t.k; const fam = dtFamily(t.st);
     const lines = t.text.split('\n').map(x => x.trim()).filter(Boolean);
     if (!lines.length) continue;
-    const measure = () => { ctx.font = `${dtWt(fam)} ${fs}px "${fam}", serif`; ctx.direction = dir;
+    const measure = () => { ctx.font = `${dtFace(fam).wt} ${fs}px "${fam}", serif`; ctx.direction = dir;
       return lines.map(l => { const m = ctx.measureText(l);
         return {t: l, w: m.width, asc: m.actualBoundingBoxAscent || fs*.75, desc: m.actualBoundingBoxDescent || fs*.3}; }); };
     let L = measure(); const maxw = Math.max(...L.map(l => l.w));
     if (maxw > W * .86){ fs *= W * .86 / maxw; L = measure(); }       // never wider than the artboard
     const lg = fs * .22, h = L.reduce((a, l) => a + l.asc + l.desc, 0) + lg * (L.length - 1);
-    items.push({fam, id: t.st.id, fs, lines: L, lg, h, idx: t.idx || 0});
+    items.push({fam, id: t.st.id, fs, lines: L, lg, h, idx: t.idx || 0, bold: dtFace(fam).bold});
   }
   // a ring takes the space left by the straight texts (Size sets how much of it)
   const straightH = items.reduce((a, it) => a + it.h, 0) + gapT * Math.max(0, items.length - 1);
@@ -3535,29 +3638,72 @@ function dtLayout(ctx, W, H, noRing){
 }
 // the finished outlines of the straight lines (shaped once, cached): drawDesignText fills these instead of fillText
 const _fxLines=new Map();
-async function dtOutlines(L){
-  const fx=_fx(); if(!fx) return;
+// ── The screen draws the EXACT letter outlines (2026-12-04): the same HarfBuzz outlines as the SVG/PDF, filled on the
+// canvas, so the preview, the PNG, the SVG and the PDF are ONE drawing, the same in Chrome, Firefox and Safari (canvas
+// TEXT rendering differs per browser: Chrome drew thin strokes ~9% heavier than the font). The shaping engine loads when
+// the page is idle, never before first paint; until then, and for a moment after a new font, the preview draws as before.
+// The PNG always waits for the outlines. Colour Ink fonts are drawn from their own colour drawing (the SVG's markup), so
+// an iPhone shows their real gradients.
+let _outlineOn=false;
+(()=>{ const go=()=>_ensureHB().then(()=>{ _outlineOn=true; queueRound(); }).catch(()=>{});
+  const idle=()=>('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:4000}):setTimeout(go,2500);
+  if(document.readyState==='complete') idle(); else addEventListener('load', idle, {once:true}); })();
+const _olPending=new Set(), _inkImgs=new Map();
+async function dtOutlines(L, wait=true){
+  const fx=_fx(); if(!wait && !fx && !_outlineOn) return;
+  if(fx) wait=true;                                            // a finish never flashes clean letters first
+  const tag=fx?fx.id:'plain';
   for(const it of L.items){ if(it.ring) continue;
-    for(const l of it.lines){ const key=[l.t, it.id, fx.id].join('|');
-      if(!_fxLines.has(key)){ const sh=await _shapeCmds(l.t, it.id);
-        _fxLines.set(key, {d:_fxPathData(sh, fx), adv:sh.adv, base:sh.base}); if(_fxLines.size>24) _fxLines.delete(_fxLines.keys().next().value); }
-      l.fx=_fxLines.get(key); } }
+    const st=STYLES.find(s=>s.id===it.id); if(st&&st.group==='ink') continue;   // colour fonts: dtInk
+    for(const l of it.lines){ const key=[l.t, it.id, tag].join('|');
+      if(_fxLines.has(key)){ l.fx=_fxLines.get(key); continue; }
+      const job=_shapeCmds(l.t, it.id).then(sh=>{ _fxLines.set(key, {d:_fxPathData(sh, fx), adv:sh.adv, base:sh.base});
+        if(_fxLines.size>48) _fxLines.delete(_fxLines.keys().next().value); });
+      if(wait){ await job; l.fx=_fxLines.get(key); }
+      else if(!_olPending.has(key)){ _olPending.add(key); job.then(()=>{ _olPending.delete(key); queueRound(); }, ()=>_olPending.delete(key)); }
+    } }
+  await dtInk(L, wait);
+}
+// colour Ink lines → ONE image of the same markup the SVG/PDF use (key: everything that changes the drawing)
+async function dtInk(L, wait){
+  const ink=L.items.filter(it=>!it.ring && (STYLES.find(s=>s.id===it.id)||{}).group==='ink'); if(!ink.length) return;
+  const {W,H}=formatDims[currentFormat]||formatDims.horizontal;
+  const key=JSON.stringify([W,H, ink.map(it=>[it.id, it.fs, it.lines.map(l=>[l.t, l.y])]), ink.map(it=>window.inkPalette&&window.inkPalette(it.id)), customTextColor||THEME_TX[currentTheme]]);
+  const have=_inkImgs.get(key); if(have&&have.img){ L.ink={img:have.img, ids:new Set(ink.map(it=>it.id))}; return; }
+  const build=have&&have.p || (async()=>{
+    const pool={}; let mk='';
+    for(const it of ink) for(const l of it.lines){ const cl=await _colourLine(it, l, W, pool); if(cl) mk+=cl; }
+    if(!mk) return null;
+    const S=4, im=new Image(), src=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W*S}" height="${H*S}" viewBox="0 0 ${W} ${H}"><defs>${_colourDefs(pool)}</defs>${mk}</svg>`;
+    await new Promise((res,rej)=>{ im.onload=res; im.onerror=()=>rej(new Error('ink image')); im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src); });
+    const e=_inkImgs.get(key); if(e) e.img=im; if(_inkImgs.size>12) _inkImgs.delete(_inkImgs.keys().next().value);
+    return im; })();
+  if(!have) _inkImgs.set(key,{p:build});
+  if(wait){ const im=await build; if(im) L.ink={img:im, ids:new Set(ink.map(it=>it.id))}; }
+  else if(!have) build.then(im=>{ if(im) queueRound(); }, e=>console.error(e));
 }
 function drawDesignText(ctx, W, H, L){
   const glow = (lookMid && LOOKS[currentTheme] && LOOKS[currentTheme].dp) || (!customTextColor && !textGradMode && DT_GLOW[currentTheme]);
-  for (const it of L.items){ if (it.ring) continue;
-    ctx.save(); ctx.font = `${dtWt(it.fam)} ${it.fs}px "${it.fam}", serif`; ctx.direction = L.dir; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  for (const it of L.items){ if (it.ring || (L.ink && L.ink.ids.has(it.id))) continue;   // colour ink: its image, below
+    ctx.save(); ctx.font = `${dtFace(it.fam).wt} ${it.fs}px "${it.fam}", serif`; ctx.direction = L.dir; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     for (const l of it.lines){
       ctx.fillStyle = textFillFor(ctx, W/2 - l.w/2, l.y - l.asc, W/2 + l.w/2, l.y + l.desc);
       if (glow){ ctx.shadowColor = glow[0]; ctx.shadowBlur = it.fs * glow[1]; }
+      // emboldened: fill (it casts the glow), then the 1/32-em stroke on top with no second glow
+      const bold = () => { ctx.shadowColor = 'transparent'; ctx.lineWidth = it.fs * BOLD_K; ctx.lineJoin = 'round'; ctx.strokeStyle = ctx.fillStyle; };
       if (l.fx){ const k = it.fs / l.fx.base, P = new Path2D();    // same outline + placement as the SVG/PDF
-        P.addPath(new Path2D(l.fx.d), new DOMMatrix([k, 0, 0, k, W/2 - l.fx.adv * k / 2, l.y])); ctx.fill(P); }
-      else ctx.fillText(l.t, W/2, l.y);
+        P.addPath(new Path2D(l.fx.d), new DOMMatrix([k, 0, 0, k, W/2 - l.fx.adv * k / 2, l.y])); ctx.fill(P); if (it.bold){ bold(); ctx.stroke(P); } }
+      else { ctx.fillText(l.t, W/2, l.y); if (it.bold){ bold(); ctx.strokeText(l.t, W/2, l.y); } }
     }
     ctx.restore(); }
+  if (L.ink){ ctx.save(); if (glow){ ctx.shadowColor = glow[0]; ctx.shadowBlur = (L.items.find(it => L.ink.ids.has(it.id)) || {fs: 40}).fs * glow[1]; }
+    ctx.drawImage(L.ink.img, 0, 0, W, H); ctx.restore(); }
 }
 // every family the texts use, loaded before drawing (a canvas never waits for a web font by itself)
-const dtFonts = () => Promise.all([...new Set(dtTexts().map(t => dtFamily(t.st)))].map(f => document.fonts.load(`${dtWt(f)} 40px "${f}"`))).catch(() => {});
+// at the weight drawn, WITH the words: Google serves each font in per-script slices and a load with no text only fetches
+// the Latin one — the canvas then drew Devanagari/Tamil/… in a fallback face without a word of warning
+const dtFonts = () => Promise.all(dtTexts().map(t => { const f = dtFamily(t.st);
+  return document.fonts.load(`${dtFace(f).wt} 40px "${f}"`, t.text || ' '); })).catch(() => {});
 // live preview: the shared layout drawn over the stage at screen scale (the HTML text stays underneath,
 // hidden — it still feeds the font cards, Photo mode and the transliteration)
 async function renderRound(){
@@ -3568,10 +3714,11 @@ async function renderRound(){
   // until a round layout is built, keep the name on screen straight — never a blank stage
   const pending = roundLayout!=='straight' && !roundReady();
   const L=dtLayout(cv.getContext('2d'),W,H,pending);
-  if(_fx()){ try{ await dtOutlines(L); }catch(e){ console.error(e); } if(job!==_roundJob) return; }
+  try{ await dtOutlines(L, false); }catch(e){ console.error(e); } if(job!==_roundJob) return;   // exact outlines once ready (a finish waits)
   const d=Math.min(2, window.devicePixelRatio||1), cw=Math.max(1, Math.round(stage.clientWidth*d)), ch=Math.max(1, Math.round(stage.clientHeight*d));
   if(cv.width!==cw||cv.height!==ch){ cv.width=cw; cv.height=ch; }
-  const c=cv.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cw,ch); c.setTransform(cw/W,0,0,ch/H,0,0);
+  if(cv.lang!==TEXT_LANG) cv.lang=TEXT_LANG;                    // the language's own letterforms (Firefox reads the element's lang)
+  const c=cv.getContext('2d'); if('lang' in c) c.lang=TEXT_LANG; c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cw,ch); c.setTransform(cw/W,0,0,ch/H,0,0);
   drawDesignText(c,W,H,L); dtHits=L;
   if(pending){ svg.innerHTML=''; stage.classList.remove('round-on');
     _roundGeometry().then(()=>{ if(job===_roundJob) queueRound(); }).catch(e=>{ console.error(e); showToast(DESIGN_UI.fontFail); setLayout('straight'); });
@@ -3653,32 +3800,74 @@ new MutationObserver(queueRound)
   .observe(document.getElementById('preview-stage'),{attributes:true,attributeFilter:['class','style']});
 
 // Build a self-contained outlined <svg> string (+ element) for the current stage.
+// ── Vector PDF for colour ink that FADES (2026-12-04). jsPDF gradients carry no transparency, so each gradient whose
+// opacity changes is rebuilt from what a PDF CAN hold — one solid colour + plain opacity — clipped to its letter shape:
+// a base layer at the faint end's opacity over the whole shape, then 64 nested layers toward the opaque end, each adding
+// exactly the opacity that makes the stack equal the gradient there (1-(1-A)(1-b) = A'). Every point is always covered,
+// so no seams; each step is at most 1/64 opacity, so no visible steps. Linear → half-planes, radial → disks/rings.
+// The SVG download keeps its real gradients. Returns null when a gradient is of a kind these fonts never use.
+function _pdfBands(defs, mk){
+  const N=64, BIG=1e5, NS='http://www.w3.org/2000/svg';
+  const doc=new DOMParser().parseFromString(`<svg xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink"><defs>${defs}</defs><g id="kpbmk">${mk}</g></svg>`,'image/svg+xml');
+  if(doc.querySelector('parsererror')) return null;
+  const grads={}; doc.querySelectorAll('linearGradient,radialGradient').forEach(g=>{ grads[g.id]=g; });
+  const num=(el,a,d=0)=>{ const v=el.getAttribute(a); return v==null||v===''?d:parseFloat(v); };
+  const D=doc.querySelector('defs'); let k=0, bad='';
+  for(const el of [...doc.querySelectorAll('#kpbmk [fill^="url(#"]')]){
+    const g=grads[el.getAttribute('fill').slice(5,-1)]; if(!g) continue;
+    const st=[...g.querySelectorAll('stop')].map(s=>({o:num(s,'offset'), c:(s.getAttribute('stop-color')||'#000').toLowerCase(), a:num(s,'stop-opacity',1)}));
+    if(st.every(s=>s.a>=1)) continue;                                      // opaque: the PDF draws the gradient as it is
+    if(st.length!==2 || (g.getAttribute('spreadMethod')||'pad')!=='pad' || el.tagName!=='path' || st[0].c!==st[1].c){ bad=g.id; break; }
+    const fo=num(el,'fill-opacity',1), a0=st[0].a*fo, a1=st[1].a*fo, t0=st[0].o, t1=st[1].o, rev=a0>a1, lo=Math.min(a0,a1), hi=Math.max(a0,a1), col=st[0].c;
+    const tAt=s=>t0+(rev?1-s:s)*(t1-t0);                                     // s: 0 at the faint end → 1 at the opaque end
+    let region;
+    if(g.tagName==='linearGradient'){
+      const x1=num(g,'x1'), y1=num(g,'y1'), x2=num(g,'x2'), y2=num(g,'y2'), L=Math.hypot(x2-x1,y2-y1)||1, ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;
+      region=(s,attrs)=>{ const x=tAt(s)*L; return `<g transform="translate(${x1} ${y1}) rotate(${ang})"${attrs}><rect x="${rev?-BIG:x}" y="${-BIG}" width="${rev?x+BIG:BIG-x}" height="${2*BIG}"/></g>`; };
+    } else {
+      const cx=num(g,'cx'), cy=num(g,'cy'), r=num(g,'r'), fx=num(g,'fx',cx), fy=num(g,'fy',cy), fr=num(g,'fr');
+      const circ=t=>{ const X=fx+t*(cx-fx), Y=fy+t*(cy-fy), R=Math.max(0,fr+t*(r-fr)); return `M${X-R} ${Y}a${R} ${R} 0 1 0 ${2*R} 0a${R} ${R} 0 1 0 ${-2*R} 0Z`; };
+      region=(s,attrs)=>rev ? `<path${attrs} d="${circ(tAt(s))}"/>` : `<path${attrs} fill-rule="evenodd" d="M${-BIG} ${-BIG}H${BIG}V${BIG}H${-BIG}Z${circ(tAt(s))}"/>`;
+    }
+    let out=`<rect x="${-BIG}" y="${-BIG}" width="${2*BIG}" height="${2*BIG}" fill="${col}" fill-opacity="${lo.toFixed(4)}"/>`, prev=lo;
+    for(let i=1;i<=N;i++){ const A=lo+(hi-lo)*i/N, b=prev>=1?0:(A-prev)/(1-prev); prev=A; if(b>0) out+=region(i/N, ` fill="${col}" fill-opacity="${b.toFixed(4)}"`); }
+    const cid=`kpb${k++}`, gt=g.getAttribute('gradientTransform');
+    const cp=doc.createElementNS(NS,'clipPath'); cp.setAttribute('id',cid); const p=doc.createElementNS(NS,'path'); p.setAttribute('d',el.getAttribute('d')); cp.appendChild(p); D.appendChild(cp);
+    const w=doc.createElementNS(NS,'g'); w.setAttribute('clip-path',`url(#${cid})`);
+    w.innerHTML=gt?`<g transform="${gt}">${out}</g>`:out; el.replaceWith(w);
+  }
+  if(bad){ console.warn('PDF: gradient '+bad+' is not a single-colour pad fade — kept as an image layer'); return null; }
+  const ser=new XMLSerializer(), inner=n=>[...n.childNodes].map(c=>ser.serializeToString(c)).join('');
+  return {defs:inner(D), mk:inner(doc.getElementById('kpbmk'))};
+}
 async function _buildVectorSVG(forPdf){
   const text=(document.getElementById('stage-text').textContent||'').trim();
   if(!text) throw new Error('empty');
   const {W,H}=formatDims[currentFormat]||formatDims.horizontal;
   // the SAME layout as the preview and the PNG; each line shaped by HarfBuzz into true outlines
   await dtFonts();
-  const _lc=document.createElement('canvas').getContext('2d'), DL=dtLayout(_lc,W,H), ringIt=DL.items.find(it=>it.ring);
+  const _lc=dtMeasureCtx(), DL=dtLayout(_lc,W,H), ringIt=DL.items.find(it=>it.ring);
   const round=ringIt&&_roundText()?await roundArt(W,H,'x',ringIt.box):'';
   let straight='';
+  const _cpool={}; let colourMk='', inkCanvas=null;
   for(const it of DL.items){ if(it.ring) continue;
-    for(const l of it.lines){ const sh=await _shapeCmds(l.t,it.id), k=it.fs/sh.base;
-      straight+=`<g transform="translate(${(W/2-sh.adv*k/2).toFixed(2)},${l.y.toFixed(2)}) scale(${k.toFixed(5)})"><path d="${_fxPathData(sh, _fx())}" fill="__FILL__"/></g>`; } }
+    for(const l of it.lines){ const cl=await _colourLine(it, l, W, _cpool); if(cl){ colourMk+=cl; continue; }
+      const sh=await _shapeCmds(l.t,it.id), k=it.fs/sh.base;
+      straight+=`<g transform="translate(${(W/2-sh.adv*k/2).toFixed(2)},${l.y.toFixed(2)}) scale(${k.toFixed(5)})"><path d="${_fxPathData(sh, _fx())}" fill="__FILL__"${it.bold?` stroke="__FILL__" stroke-width="${(sh.base*BOLD_K).toFixed(2)}" stroke-linejoin="round"`:''}/></g>`; } }
   const {d,bb}={d:'',bb:{x1:0,y1:0,x2:1,y2:1}};
   const gw=Math.max(1,bb.x2-bb.x1), gh=Math.max(1,bb.y2-bb.y1);
   const sc=Math.min(W*0.84/gw, H*0.66/gh);
   const fw=gw*sc, fh=gh*sc;
   const tx=(W-fw)/2 - bb.x1*sc;
   const ty=(H-fh)/2 - bb.y1*sc;
-  const isT=currentTheme==='transparent';
+  const isT=currentTheme==='transparent', RS=pngScale(W,H,true);   // raster layers (pattern, frame) at print sharpness
   // background: true vector when it is colour only; one image (JPEG when opaque) when a pattern is on
   const bc=baseColors(), pat=hasPattern();
   const bgDef=bc?`<linearGradient id="kbg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="${H}"><stop offset="0" stop-color="${bc[0]}"/><stop offset="1" stop-color="${bc[1]}"/></linearGradient>`:'';
   let bg=bc?`<rect width="${W}" height="${H}" rx="20" fill="url(#kbg)"/>`:'', bgCanvas=null;
   if(pat){
-    bgCanvas=document.createElement('canvas'); bgCanvas.width=W; bgCanvas.height=H;
-    const bx=bgCanvas.getContext('2d');
+    bgCanvas=document.createElement('canvas'); bgCanvas.width=W*RS; bgCanvas.height=H*RS;
+    const bx=bgCanvas.getContext('2d'); bx.setTransform(RS,0,0,RS,0,0);
     if(bc){ bx.fillStyle='#ffffff'; bx.fillRect(0,0,W,H); }     // JPEG has no alpha: corners match a white page
     paintBase(bx,W,H);
     if(!forPdf) bg=`<image href="${bc?bgCanvas.toDataURL('image/jpeg',.9):bgCanvas.toDataURL('image/png')}" x="0" y="0" width="${W}" height="${H}"/>`;
@@ -3692,13 +3881,26 @@ async function _buildVectorSVG(forPdf){
   let frameLayer='', frameCanvas=null;
   const _fr=frameById(currentBorderStyle);
   if(_fr && _fr.type!=='none'){
-    frameCanvas=document.createElement('canvas'); frameCanvas.width=W; frameCanvas.height=H;
-    drawFrame(frameCanvas.getContext('2d'),W,H);
+    frameCanvas=document.createElement('canvas'); frameCanvas.width=W*RS; frameCanvas.height=H*RS;
+    const fx=frameCanvas.getContext('2d'); fx.setTransform(RS,0,0,RS,0,0); drawFrame(fx,W,H);
     if(!forPdf) frameLayer=`<image href="${frameCanvas.toDataURL('image/png')}" x="0" y="0" width="${W}" height="${H}"/>`;
   }
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${grad}${bg}${straight.split('__FILL__').join(textFill)}${round}${(showMark&&!isT)?`<text x="${W/2}" y="${markY(H)}" text-anchor="middle" dominant-baseline="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="${fill}" fill-opacity=".28">kactyl.com</text>`:''}${frameLayer}</svg>`;
+  let _cd=_colourDefs(_cpool);
+  // a PDF cannot hold a gradient that fades to transparent (jsPDF shadings carry no alpha): rebuilt as clipped,
+  // stacked opacity layers — true vector (_pdfBands). Only a kind of fade these fonts never use falls back to ONE 4×
+  // image layer, exactly placed; the SVG always keeps real gradients.
+  let rasterInk=false;
+  if(colourMk && forPdf && /opacity="(0(\.\d+)?|\.\d+)"/.test(_cd+colourMk)){ const vb=_pdfBands(_cd, colourMk); if(vb){ _cd=vb.defs; colourMk=vb.mk; } else rasterInk=true; }
+  if(rasterInk){
+    const S=4, src=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W*S}" height="${H*S}" viewBox="0 0 ${W} ${H}"><defs>${_cd}</defs>${colourMk}</svg>`;
+    const im=new Image(); await new Promise((res,rej)=>{ im.onload=res; im.onerror=()=>rej(new Error('ink layer')); im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src); });
+    inkCanvas=document.createElement('canvas'); inkCanvas.width=W*S; inkCanvas.height=H*S; inkCanvas.getContext('2d').drawImage(im,0,0);
+    colourMk=''; _cd='';
+  }
+  straight+=colourMk;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${grad}${_cd?`<defs>${_cd}</defs>`:''}${bg}${straight.split('__FILL__').join(textFill)}${round}${(showMark&&!isT)?`<text x="${W/2}" y="${markY(H)}" text-anchor="middle" dominant-baseline="middle" font-family="${forPdf?'helvetica':'Inter, Helvetica, Arial, sans-serif'}" font-size="18" font-weight="${forPdf?'normal':'500'}" fill="${fill}" fill-opacity=".28">kactyl.com</text>`:''}${frameLayer}</svg>`;
   const name=(text.substring(0,24).replace(/\s+/g,'-'))||'calligraphy';
-  return {svg,name,W,H,bgCanvas:pat?bgCanvas:null,bgOpaque:!!bc,frameCanvas};
+  return {svg,name,W,H,bgCanvas:pat?bgCanvas:null,bgOpaque:!!bc,frameCanvas,inkCanvas};
 }
 
 async function exportSVGOutlined(){
@@ -3706,7 +3908,7 @@ async function exportSVGOutlined(){
   try{
     const {svg,name}=await _buildVectorSVG();
     const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
-    const a=document.createElement('a'); a.href=u; a.download=`gujarati-calligraphy-${name}.svg`; a.click(); URL.revokeObjectURL(u);
+    const a=document.createElement('a'); a.href=u; a.download=`${dlBase(name)}.svg`; a.click(); URL.revokeObjectURL(u);
     showToast('SVG downloaded!');
   }catch(e){ showToast(e.message==='empty'?'Type something first':'SVG export failed — try again'); console.error(e); }
 }
@@ -3714,7 +3916,7 @@ async function exportSVGOutlined(){
 async function exportPDF(){
   showToast('Preparing PDF…');
   try{
-    const {svg,name,W,H,bgCanvas,bgOpaque,frameCanvas}=await _buildVectorSVG(true);
+    const {svg,name,W,H,bgCanvas,bgOpaque,frameCanvas,inkCanvas}=await _buildVectorSVG(true);
     await _ensurePDF();
     const holder=document.createElement('div');
     holder.style.cssText='position:absolute;left:-99999px;top:0;width:'+W+'px;height:'+H+'px';
@@ -3727,9 +3929,10 @@ async function exportPDF(){
     if(bgCanvas) pdf.addImage(bgOpaque?bgCanvas.toDataURL('image/jpeg',.9):bgCanvas.toDataURL('image/png'), bgOpaque?'JPEG':'PNG', 0, 0, W, H, 'kbgimg', 'FAST');
     if(pdf.svg){ await pdf.svg(el,{x:0,y:0,width:W,height:H}); }
     else { await window.svg2pdf(el,pdf,{x:0,y:0,width:W,height:H}); }
+    if(inkCanvas) pdf.addImage(inkCanvas.toDataURL('image/png'), 'PNG', 0, 0, W, H, 'kink', 'FAST');   // colour ink with transparency
     if(frameCanvas) pdf.addImage(frameCanvas.toDataURL('image/png'), 'PNG', 0, 0, W, H, 'kframe', 'FAST');
     holder.remove();
-    pdf.save(`gujarati-calligraphy-${name}.pdf`);
+    pdf.save(`${dlBase(name)}.pdf`);
     showToast('PDF downloaded!');
   }catch(e){ showToast(e.message==='empty'?'Type something first':'PDF export failed — try again'); console.error(e); }
 }
@@ -3755,6 +3958,7 @@ function toggleDownloadMenu(e){
 function dlPick(kind){
   _closeDownloadMenu();
   if(kind==='png') downloadPNG();
+  else if(kind==='print') downloadPNG('download', true);
   else if(kind==='svg') exportSVGOutlined();
   else if(kind==='pdf') exportPDF();
 }
@@ -4004,7 +4208,7 @@ const PHOTO_UI = {design:'Design', photo:'Photo', choose:'Choose a photo', sub:'
   });
 })();
 </script>
-<script src="/arabic-calligraphy/themes.js?v=816b85ce7b"></script>
+<script src="/arabic-calligraphy/themes.js?v=ea696dcd91"></script>
 <script id="hdr-chrome-js">/* HDR-CHROME v2 — phone language pill shows a code (EN, FR…); flag gets its glass frame.
    Arabic + Hindi names as \u escapes: the page's code must never carry another language's script (LANGUAGE PURITY, 2026-11-14) */
 (function(){var M={'English':'EN','Français':'FR','French':'FR','Deutsch':'DE','German':'DE','Español':'ES','Italiano':'IT','Nederlands':'NL','\u0627\u0644\u0639\u0631\u0628\u064a\u0629':'AR','\u0939\u093f\u0902\u0926\u0940':'HI'};

@@ -217,16 +217,31 @@ function paletteFor(styleId, c){
   return k === 'ruq' ? [ink+'80', ink, lite, lite+'80', lite] : k === 'kufi' ? [deep, ink, lite] : [c.metal ? c.metal[0] : ink, deep, deep];
 }
 function patchFont(buf, cols){
-  const dv = new DataView(buf), n = dv.getUint16(4);
+  // ONE recoloured copy that is valid for every engine. A colour font carries its colours twice: CPAL (read by COLRv1:
+  // Chrome, Edge, Firefox) and literal "#RRGGBB" in its OT-SVG table (read by Safari = every iPhone browser, which has no
+  // COLRv1). Both are recoloured IN PLACE, same byte length, so the font's structure is byte-for-byte the original's.
+  // (Until 2026-12-02 the SVG table was renamed away instead: Safari then fell back to COLRv1 it can't draw → a blank
+  // or "+" preview on every iPhone.)
+  const dv = new DataView(buf), n = dv.getUint16(4), tables = {};
   for (let i = 0; i < n; i++) { const r = 12 + i*16;
-    const tag = String.fromCharCode(dv.getUint8(r), dv.getUint8(r+1), dv.getUint8(r+2), dv.getUint8(r+3));
-    // the OT-SVG copy has FIXED colours: a browser that uses it (no COLRv1) would show the font's own ink, not the
-    // chosen one. Switched off in the recoloured copy → that browser draws the plain outline in the chosen ink.
-    if (tag === 'SVG ') { dv.setUint8(r+3, 0x78); continue; }
-    if (tag !== 'CPAL') continue;
-    const o = dv.getUint32(r+8), entries = dv.getUint16(o+2), recs = o + dv.getUint32(o+8), first = dv.getUint16(o+12);
-    cols.slice(0, entries).forEach((hex, j) => { const v = parseInt(hex.slice(1,7),16), a = hex.length > 7 ? parseInt(hex.slice(7,9),16) : 255, p = recs + (first+j)*4;
-      dv.setUint8(p, v&255); dv.setUint8(p+1, v>>8&255); dv.setUint8(p+2, v>>16); dv.setUint8(p+3, a); });
+    tables[String.fromCharCode(dv.getUint8(r), dv.getUint8(r+1), dv.getUint8(r+2), dv.getUint8(r+3))] = [dv.getUint32(r+8), dv.getUint32(r+12)]; }
+  if (!tables.CPAL) return buf;
+  const [o] = tables.CPAL, entries = dv.getUint16(o+2), recs = o + dv.getUint32(o+8), first = dv.getUint16(o+12);
+  const hx = v => v.toString(16).padStart(2, '0').toUpperCase(), map = {};
+  cols.slice(0, entries).forEach((hex, j) => { const v = parseInt(hex.slice(1,7),16), a = hex.length > 7 ? parseInt(hex.slice(7,9),16) : 255, p = recs + (first+j)*4;
+    const was = hx(dv.getUint8(p+2)) + hx(dv.getUint8(p+1)) + hx(dv.getUint8(p));           // CPAL stores BGRA
+    if (!map[was] || a === 255) map[was] = hex.slice(1,7).toUpperCase();                    // a shared colour takes the opaque ink
+    dv.setUint8(p, v&255); dv.setUint8(p+1, v>>8&255); dv.setUint8(p+2, v>>16); dv.setUint8(p+3, a); });
+  if (tables['SVG ']) {                                         // the SVG glyphs: every palette colour, same length, in place
+    const [so, sl] = tables['SVG '], u8 = new Uint8Array(buf, so, sl), isHex = c => (c >= 48 && c <= 57) || (c >= 65 && c <= 70) || (c >= 97 && c <= 102);
+    for (let i = 0; i + 7 <= sl; i++) {
+      if (u8[i] !== 35) continue;                                // '#'
+      let k = ''; for (let j = 1; j <= 6; j++) { const c = u8[i+j]; if (!isHex(c)) { k = null; break; } k += String.fromCharCode(c); }
+      if (!k || isHex(u8[i+7] || 0)) continue;
+      const to = map[k.toUpperCase()]; if (!to) continue;
+      for (let j = 0; j < 6; j++) u8[i+1+j] = to.charCodeAt(j);
+      i += 6;
+    }
   }
   return buf;
 }
@@ -240,6 +255,9 @@ async function inkFamily(styleId, cols){
   return (_fam[key] = fam);
 }
 let cur = {t:0, c:0};
+// the palette an Ink font wears right now, for the SVG/PDF colour glyphs (index.html _colourLine): the same colours as the
+// recoloured copy the screen draws — null when the font shows its own colours (no copy), so the file keeps them too
+window.inkPalette = styleId => { if (!INKFAM[styleId]) return null; const t = TH[cur.t], c = t && t.cols[cur.c]; return c ? paletteFor(styleId, c) : null; };
 async function syncInk(){
   const s = STYLES[currentStyle], c = TH[cur.t].cols[cur.c], pal = paletteFor(s.id, c);
   if (!pal) { if (INKFAM[s.id]) { delete INKFAM[s.id]; queueRound(); } return; }

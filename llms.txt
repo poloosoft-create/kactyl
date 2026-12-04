@@ -1,6 +1,6 @@
 # Kactyl
 
-> Kactyl (kactyl.com) makes elegant online keyboards, complete to the last letter: every letter can be typed (common ones on their own key, rarer ones on a long press and in the Special panel), and every keyboard follows the official layout of its language wherever one exists. 67 keyboards and 14 text tools that run in the browser on phones and computers. No download, no account. Built toward 300+ languages; more keyboards are in final testing.
+> Kactyl (kactyl.com) makes elegant online keyboards, complete to the last letter: every letter can be typed (common ones on their own key, rarer ones on a long press and in the Special panel), and every keyboard follows the official layout of its language wherever one exists. 77 keyboards and 14 text tools that run in the browser on phones and computers. No download, no account. Built toward 300+ languages; more keyboards are in final testing.
 
 ## What every keyboard includes
 
