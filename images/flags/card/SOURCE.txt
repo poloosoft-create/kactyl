@@ -1,2 +1,3 @@
 Card flags (rectangular): flagcdn.com / Flagpedia SVGs - public-domain national flags.
 Custom: amazigh.svg (flat Berber flag, public domain design), hieroglyphs.svg + minecraft.svg (drawn for Kactyl, 2026-11-17).
+Added 2026-12-04: az fi hr ro uz al kg tj tm gb-wls is sk ee lt mt si (flagcdn.com); catalonia.svg + tatarstan.svg (Wikimedia Commons Flag_of_Catalonia.svg / Flag_of_Tatarstan.svg, public domain).
